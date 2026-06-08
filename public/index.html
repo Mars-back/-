@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Universum Clinic | Медична система</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <section class="login-view" id="login-view">
+    <div class="login-hero">
+      <div class="login-copy">
+        <img class="login-logo" src="assets/universum-logo-transparent.png" alt="Universum Clinic" />
+        <h1>Медична система Universum Clinic</h1>
+        <p>Єдиний кабінет для записів, пацієнтів, медичних карток, оплат і сповіщень приватного медичного центру.</p>
+        <div class="login-highlights">
+          <span>Розклад лікарів</span>
+          <span>Електронна картка</span>
+          <span>Оплати та нагадування</span>
+        </div>
+      </div>
+    </div>
+    <div class="login-panel">
+      <div class="login-panel-head">
+        <img src="assets/universum-logo-transparent.png" alt="Universum Clinic" />
+        <span>Вхід для персоналу</span>
+      </div>
+      <form id="login-form" class="form-grid single">
+        <label>
+          <span>Логін</span>
+          <input type="text" id="login-username" autocomplete="username" required />
+        </label>
+        <label>
+          <span>Пароль</span>
+          <input type="password" id="login-password" autocomplete="current-password" required />
+        </label>
+        <button type="submit" class="primary-action">Увійти</button>
+      </form>
+      <button type="button" class="reset-toggle" id="show-reset">Забули пароль?</button>
+      <div class="reset-panel hidden" id="password-reset-panel">
+        <form id="reset-request-form" class="form-grid single">
+          <label>
+            <span>Логін або email</span>
+            <input type="text" id="reset-login" autocomplete="username" />
+          </label>
+          <button type="submit" class="secondary-action">Отримати код</button>
+        </form>
+        <form id="reset-confirm-form" class="form-grid single">
+          <label>
+            <span>Код відновлення</span>
+            <input type="text" id="reset-token" />
+          </label>
+          <label>
+            <span>Новий пароль</span>
+            <input type="password" id="reset-password" autocomplete="new-password" />
+          </label>
+          <button type="submit" class="primary-action">Змінити пароль</button>
+        </form>
+        <p class="form-message" id="reset-message"></p>
+      </div>
+      <p class="form-message" id="login-message"></p>
+    </div>
+  </section>
+
+  <section class="app-shell hidden" id="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <img src="assets/universum-logo-transparent.png" alt="Universum Clinic" />
+        <span>Universum Clinic</span>
+      </div>
+      <nav class="topnav" id="topnav"></nav>
+      <div class="user-box">
+        <span id="current-user"></span>
+        <button type="button" class="ghost-action" id="logout-btn">Вийти</button>
+      </div>
+    </header>
+
+    <main class="workspace">
+      <section class="page-head">
+        <div>
+          <h2 id="page-title">Дашборд</h2>
+          <p id="page-subtitle">Оперативний стан клініки</p>
+        </div>
+        <div class="toolbar" id="page-toolbar"></div>
+      </section>
+      <section id="page-content"></section>
+    </main>
+  </section>
+
+  <div class="toast hidden" id="toast"></div>
+  <script src="app.js"></script>
+</body>
+</html>
